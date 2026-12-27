@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeySprint — Typing Speed &amp; Accuracy Test</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>KeySprint</h1>
+        <p class="subtitle">Measure your typing speed (WPM), accuracy, and consistency</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn btn-ghost btn-sm" type="button">Dark mode</button>
+      </div>
+    </header>
+
+    <section class="controls-bar card">
+      <div class="control-group">
+        <span class="control-label">Duration</span>
+        <div class="pill-group" role="group" aria-label="Test duration">
+          <button class="pill active" data-duration="30" type="button">30s</button>
+          <button class="pill" data-duration="60" type="button">60s</button>
+          <button class="pill" data-duration="120" type="button">120s</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Category</span>
+        <div class="pill-group" role="group" aria-label="Prompt category">
+          <button class="pill active" data-category="general" type="button">General</button>
+          <button class="pill" data-category="cs" type="button">CS Concepts</button>
+          <button class="pill" data-category="code" type="button">Code</button>
+        </div>
+      </div>
+
+      <div class="control-actions">
+        <button id="newPromptBtn" class="btn btn-ghost btn-sm" type="button">New Passage</button>
+        <button id="restartBtn" class="btn btn-primary btn-sm" type="button">Restart</button>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Live typing metrics">
+      <article class="card metric">
+        <span class="metric-label">Time Left</span>
+        <strong class="metric-value" id="timeLeft">30s</strong>
+      </article>
+      <article class="card metric">
+        <span class="metric-label">Net WPM</span>
+        <strong class="metric-value" id="wpmValue">0</strong>
+      </article>
+      <article class="card metric">
+        <span class="metric-label">Accuracy</span>
+        <strong class="metric-value" id="accuracyValue">100%</strong>
+      </article>
+      <article class="card metric">
+        <span class="metric-label">Errors</span>
+        <strong class="metric-value" id="errorsValue">0</strong>
+      </article>
+      <article class="card metric">
+        <span class="metric-label">Best WPM</span>
+        <strong class="metric-value" id="bestWpmValue">—</strong>
+      </article>
+    </section>
+
+    <main class="card test-card">
+      <div id="promptBox" class="prompt-box" tabindex="0" aria-label="Text passage to type"></div>
+
+      <label class="sr-only" for="typingInput">Type the passage shown above</label>
+      <textarea
+        id="typingInput"
+        class="typing-input"
+        rows="3"
+        placeholder="Click here and start typing — the timer begins on your first keystroke..."
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+      ></textarea>
+
+      <div id="resultBanner" class="result-banner hidden" role="status">
+        <div>
+          <strong>Test Complete!</strong>
+          <span id="resultSummary"></span>
+        </div>
+        <button id="tryAgainBtn" class="btn btn-primary btn-sm" type="button">Try Again</button>
+      </div>
+
+      <p class="hint">Tip: Press <kbd>Esc</kbd> anytime to reset the current test.</p>
+    </main>
+
+    <section class="card history-card">
+      <div class="card-header">
+        <h2>Recent Runs</h2>
+        <button id="clearHistoryBtn" class="link-btn" type="button">Clear history</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Duration</th>
+              <th>WPM</th>
+              <th>Accuracy</th>
+              <th>Errors</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <p id="historyEmpty" class="empty-state">Complete a typing run to save your score here.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
